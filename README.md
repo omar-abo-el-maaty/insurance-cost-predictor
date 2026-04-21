@@ -1,195 +1,120 @@
-# 🚀 Smart Spam Filter & Text Recommendation System
+# Insurance Cost Predictor 💰
 
-An NLP-based machine learning project that classifies messages as **Spam or Ham** and provides **next-word recommendations** using a Bigram language model.
-
----
-
-## 📌 Features
-
-* 📩 Spam vs Ham classification using Machine Learning
-* 🧹 Text preprocessing (cleaning, tokenization, stemming)
-* 🔢 Multiple vectorization techniques:
-
-  * Binary
-  * Count Vectorizer
-  * TF-IDF
-* 🤖 Logistic Regression models comparison
-* 📊 Model evaluation (Accuracy, Precision, Recall, F1-score)
-* 🧠 Bigram-based next word recommendation system
-* 💾 Model saving and loading using pickle
-* 🤗 Deployed on Hugging Face Spaces
+A Machine Learning API that predicts medical insurance charges based on personal and lifestyle information.  
+The model is trained using multiple regression algorithms with GridSearchCV and deployed using **FastAPI** on **Hugging Face Spaces**.
 
 ---
 
-## 🚀 Live Demo (Hugging Face)
+## 🚀 Live Demo (API)
 
-### 🌐 Base URL
-
+**Base URL**
 ```
-https://huggingface.co/spaces/omaraboelmaaty/spam-detection-and-word-recommendation
+https://omaraboelmaaty-insurance-cost-predictor.hf.space
 ```
 
-👉 You can test the model directly from the browser (no setup required).
-
----
-
-## 📡 API (For Developers)
-
-You can also use the model programmatically.
-
-### 📍 Endpoint
-
+**Prediction Endpoint**
 ```
 POST /predict
 ```
 
-### 🌐 Base URL
-
-```
-https://omaraboelmaaty-spam-detection-and-word-recommendation.hf.space
-```
-
 ---
 
-### 📥 Example Request
+## 📥 Input JSON Format
 
 ```json
 {
-  "text": "Free entry win prize now"
+  "age": 35,
+  "sex": "male",
+  "bmi": 28.5,
+  "children": 2,
+  "smoker": "no",
+  "region": "northwest"
+}
+```
+
+### Input Fields Description
+| Field     | Type    | Description |
+|----------|---------|-------------|
+| age      | int     | Age of the person |
+| sex      | string  | male / female |
+| bmi      | float   | Body Mass Index |
+| children | int     | Number of children |
+| smoker   | string  | yes / no |
+| region   | string  | northeast / northwest / southeast / southwest |
+
+---
+
+## 📤 Output JSON Format
+
+```json
+{
+  "predicted_charges": 15957.23
 }
 ```
 
 ---
 
-### 📤 Example Response
+## 🧪 Example cURL Request
 
-```json
-{
-  "prediction": "Spam"
-}
+```bash
+curl -X POST \
+  https://omaraboelmaaty-insurance-cost-predictor.hf.space/predict \
+  -H "Content-Type: application/json" \
+  -d '{
+    "age": 35,
+    "sex": "male",
+    "bmi": 28.5,
+    "children": 2,
+    "smoker": "no",
+    "region": "northwest"
+  }'
 ```
 
 ---
 
-## 🧠 How It Works
+## 🧠 Model Details
 
-### 1. Data Preprocessing
-
-* Convert text to lowercase
-* Remove URLs, punctuation, and numbers
-* Remove stopwords
-* Apply stemming
-
-### 2. Feature Extraction
-
-* Convert text into numerical format using:
-
-  * CountVectorizer
-  * TF-IDF
-
-### 3. Model Training
-
-* Train multiple Logistic Regression models
-* Compare performance
-* Select best model
-
-### 4. Recommendation System
-
-* Build unigram & bigram frequency model
-* Predict next word using probability
+- Multiple regression models tested
+- Hyperparameter tuning using GridSearchCV
+- Evaluation metrics: RMSE, MAE, R²
+- Final model wrapped inside a scikit-learn Pipeline
 
 ---
 
-## 📂 Project Structure
+## 📁 Project Structure
 
 ```
-project/
+insurance-cost-predictor/
 │
-├── spam_classifier.py
+├── app.py
 ├── requirements.txt
 ├── README.md
 │
 ├── models/
-│   ├── best_spam_model.pkl
-│   ├── best_vectorizer.pkl
-│   └── combined_spam_recommendation_model.pkl
+│   ├── pipeline.pkl
+│   └── best_model.pkl
 │
-└── data/
-    └── spam_ham_dataset.csv
+├── data/
+│   └── insurance.csv
+│
+└── training/
+    └── AI2_project_v2.py
 ```
 
 ---
 
-## ⚙️ Installation
+## ⚙️ Run Locally
 
 ```bash
-git clone https://github.com/your-username/your-repo-name.git
-cd your-repo-name
 pip install -r requirements.txt
+uvicorn app:app --reload
 ```
-
----
-
-## ▶️ Usage
-
-### Run locally
-
-```bash
-python spam_classifier.py
-```
-
----
-
-### Example Prediction
-
-```python
-text = ["Free entry! Claim your prize now"]
-prediction = model.predict(text)
-print(prediction)
-```
-
----
-
-### Next Word Recommendation
-
-```python
-complete_sentence("please confirm your")
-```
-
----
-
-## 📊 Model Performance
-
-| Model  | Accuracy |
-| ------ | -------- |
-| Binary | High     |
-| Count  | High     |
-| TF-IDF | Best     |
-
----
-
-## 🛠️ Technologies Used
-
-* Python
-* Pandas
-* NumPy
-* NLTK
-* Scikit-learn
-* Matplotlib
-* Hugging Face Spaces
-
----
-
-## 💡 Future Improvements
-
-* Deploy as Flask/FastAPI backend
-* Use Transformer models (BERT, GPT)
-* Improve recommendation system
-* Add real-time streaming API
 
 ---
 
 ## 👨‍💻 Author
 
-Omar Aboelmaaty
+**Omar Mohamed Ahmed Abo Elmaaty**
 
+GitHub: https://github.com/omaraboelmaaty  
+Hugging Face: https://huggingface.co/omaraboelmaaty
