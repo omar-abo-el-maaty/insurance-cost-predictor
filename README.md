@@ -103,5 +103,5 @@ insurance-cost-predictor/
 
 **Omar Mohamed Ahmed Abo Elmaaty**
 
-GitHub: https://github.com/omaraboelmaaty
-Hugging Face: https://huggingface.co/omaraboelmaaty
+- GitHub: https://github.com/omaraboelmaaty
+- Hugging Face: https://huggingface.co/omaraboelmaaty
