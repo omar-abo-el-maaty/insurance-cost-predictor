@@ -1,27 +1,13 @@
 # Insurance Cost Predictor 💰
 
-A Machine Learning API that predicts medical insurance charges based on personal and lifestyle information.  
-The model is trained using multiple regression algorithms with GridSearchCV and deployed using **FastAPI** on **Hugging Face Spaces**.
-
----
-
-## 🚀 Live Demo (API)
-
-**Base URL**
-```
-https://omaraboelmaaty-insurance-cost-predictor.hf.space
-```
-
-**Prediction Endpoint**
-```
-POST /predict
-```
+A Machine Learning API that predicts medical insurance charges based on personal and lifestyle information.
+The model is trained using multiple regression algorithms with GridSearchCV and deployed using **FastAPI**.
 
 ---
 
 ## 📥 Input JSON Format
 
-```json
+```
 {
   "age": 35,
   "sex": "male",
@@ -33,20 +19,21 @@ POST /predict
 ```
 
 ### Input Fields Description
-| Field     | Type    | Description |
-|----------|---------|-------------|
-| age      | int     | Age of the person |
-| sex      | string  | male / female |
-| bmi      | float   | Body Mass Index |
-| children | int     | Number of children |
-| smoker   | string  | yes / no |
-| region   | string  | northeast / northwest / southeast / southwest |
+
+| Field    | Type   | Description                                   |
+| -------- | ------ | --------------------------------------------- |
+| age      | int    | Age of the person                             |
+| sex      | string | male / female                                 |
+| bmi      | float  | Body Mass Index                               |
+| children | int    | Number of children                            |
+| smoker   | string | yes / no                                      |
+| region   | string | northeast / northwest / southeast / southwest |
 
 ---
 
 ## 📤 Output JSON Format
 
-```json
+```
 {
   "predicted_charges": 15957.23
 }
@@ -54,11 +41,22 @@ POST /predict
 
 ---
 
+## ⚙️ Run Locally
+
+```
+pip install -r requirements.txt
+uvicorn app:app --reload
+```
+
+The API will be available at `http://localhost:8000`.
+
+---
+
 ## 🧪 Example cURL Request
 
-```bash
+```
 curl -X POST \
-  https://omaraboelmaaty-insurance-cost-predictor.hf.space/predict \
+  http://localhost:8000/predict \
   -H "Content-Type: application/json" \
   -d '{
     "age": 35,
@@ -89,25 +87,14 @@ insurance-cost-predictor/
 ├── app.py
 ├── requirements.txt
 ├── README.md
+├── AI2 Project_v2.ipynb
 │
 ├── models/
 │   ├── pipeline.pkl
 │   └── best_model.pkl
 │
-├── data/
-│   └── insurance.csv
-│
-└── training/
-    └── AI2_project_v2.py
-```
-
----
-
-## ⚙️ Run Locally
-
-```bash
-pip install -r requirements.txt
-uvicorn app:app --reload
+└── data/
+    └── insurance.csv
 ```
 
 ---
@@ -116,5 +103,5 @@ uvicorn app:app --reload
 
 **Omar Mohamed Ahmed Abo Elmaaty**
 
-GitHub: https://github.com/omaraboelmaaty  
+GitHub: https://github.com/omaraboelmaaty
 Hugging Face: https://huggingface.co/omaraboelmaaty
